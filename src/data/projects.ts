@@ -61,6 +61,14 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "React", "Tone.js"],
   },
   {
+    name: "obsidian-vault-rag",
+    repo: "https://github.com/joesabbagh1/obsidian-vault-rag",
+    descKey: "projVaultRag",
+    description:
+      "An Obsidian plugin that answers questions about your notes and cites the notes it used. Everything runs locally: Ollama for the model, Weaviate for hybrid search.",
+    stack: ["TypeScript", "Ollama", "Weaviate"],
+  },
+  {
     name: "jobbing",
     repo: "https://github.com/joesabbagh1/jobbing",
     descKey: "projJobbing",
