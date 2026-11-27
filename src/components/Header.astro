@@ -4,7 +4,7 @@ import Hr from "./Hr.astro";
 import LinkButton from "./LinkButton.astro";
 
 export interface Props {
-  activeNav?: "posts" | "tags" | "about" | "search";
+  activeNav?: "posts" | "tags" | "projects" | "about" | "search";
 }
 
 const { activeNav } = Astro.props;
@@ -74,6 +74,15 @@ const { activeNav } = Astro.props;
               data-i18n="tags"
             >
               Tags
+            </a>
+          </li>
+          <li>
+            <a
+              href="/projects/"
+              class={activeNav === "projects" ? "active" : ""}
+              data-i18n="projects"
+            >
+              Projects
             </a>
           </li>
 

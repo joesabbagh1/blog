@@ -1,0 +1,61 @@
+---
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+import Layout from "@layouts/Layout.astro";
+import Main from "@layouts/Main.astro";
+import { SITE } from "@config";
+import { PROJECTS } from "../data/projects";
+---
+
+<Layout title={`Projects | ${SITE.title}`}>
+  <Header activeNav="projects" />
+  <Main pageTitle="Projects" pageDesc="Things I've built, all on GitHub.">
+    <ul>
+      {
+        PROJECTS.map(project => (
+          <li class="project">
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-name"
+            >
+              {project.name}
+            </a>
+            <p class="project-desc" data-i18n={project.descKey}>
+              {project.description}
+            </p>
+            <div class="project-meta">
+              <span>{project.stack.join(" · ")}</span>
+              {project.post && (
+                <a href={project.post} class="project-post">
+                  <span data-i18n="projectsReadPost">Read the post</span>
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Main>
+  <Footer />
+</Layout>
+
+<style>
+  .project {
+    @apply my-6;
+  }
+  .project-name {
+    @apply inline-block text-lg font-medium text-skin-accent decoration-dashed underline-offset-4 hover:underline;
+  }
+  /* Main.astro styles its p as an italic subtitle; keep descriptions upright */
+  :global(#main-content) .project-desc {
+    @apply my-1 not-italic;
+  }
+  .project-meta {
+    @apply flex flex-wrap gap-x-4 text-sm opacity-80;
+  }
+  .project-post {
+    @apply underline decoration-dashed underline-offset-4 hover:text-skin-accent;
+  }
+</style>
